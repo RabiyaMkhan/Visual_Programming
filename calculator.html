@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a237e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    h2 {
+      color: #ffd700;
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Calculator body */
+    .calc {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      width: 300px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    /* Display screen */
+    .display {
+      background: #e8eaf6;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      text-align: right;
+      border: 2px solid #c5cae9;
+    }
+
+    .display .expr {
+      font-size: 13px;
+      color: #9e9e9e;
+      min-height: 18px;
+    }
+
+    .display .result {
+      font-size: 36px;
+      font-weight: bold;
+      color: #1a237e;
+      margin-top: 4px;
+    }
+
+    /* Button grid */
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    /* Base button style */
+    button {
+      height: 58px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+      opacity: 0.85;
+    }
+
+    /* Number buttons - light grey */
+    .btn-num {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    .btn-num:hover { background: #e0e0e0; }
+
+    /* Operator buttons - blue */
+    .btn-op {
+      background: #e8eaf6;
+      color: #1a237e;
+    }
+
+    .btn-op:hover { background: #c5cae9; }
+
+    /* Clear / special - red */
+    .btn-clear {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .btn-clear:hover { background: #ffcdd2; }
+
+    /* Equals button - spans 2 columns, blue */
+    .btn-eq {
+      grid-column: span 2;
+      background: #1a237e;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(26,35,126,0.4);
+    }
+
+    .btn-eq:hover { background: #283593; }
+
+    /* Zero button spans 2 columns */
+    .btn-zero {
+      grid-column: span 2;
+    }
+
+    /* note at bottom */
+    .note {
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Calculator</h2>
+
+<div class="calc">
+
+  <!-- Display -->
+  <div class="display">
+    <div class="expr">0 + 0</div>
+    <div class="result">0</div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="buttons">
+
+    <!-- Row 1 -->
+    <button class="btn-clear">AC</button>
+    <button class="btn-clear">⌫</button>
+    <button class="btn-clear">%</button>
+    <button class="btn-op">÷</button>
+
+    <!-- Row 2 -->
+    <button class="btn-num">7</button>
+    <button class="btn-num">8</button>
+    <button class="btn-num">9</button>
+    <button class="btn-op">×</button>
+
+    <!-- Row 3 -->
+    <button class="btn-num">4</button>
+    <button class="btn-num">5</button>
+    <button class="btn-num">6</button>
+    <button class="btn-op">−</button>
+
+    <!-- Row 4 -->
+    <button class="btn-num">1</button>
+    <button class="btn-num">2</button>
+    <button class="btn-num">3</button>
+    <button class="btn-op">+</button>
+
+    <!-- Row 5 -->
+    <button class="btn-num btn-zero">0</button>
+    <button class="btn-num">.</button>
+    <button class="btn-eq">=</button>
+
+  </div>
+</div>
+
+
+</body>
+</html>

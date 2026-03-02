@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BSCS-IV-C Timetable - Air University</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 30px 15px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #1a237e;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #444;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+
+    thead th {
+      background: #1a237e;
+      color: white;
+      padding: 12px 10px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .day-cell {
+      background: #e8eaf6;
+      font-size: 22px;
+      font-weight: bold;
+      color: #1a237e;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid #c5cae9;
+      width: 55px;
+    }
+
+    td {
+      border: 1px solid #e0e0e0;
+      padding: 6px;
+      vertical-align: top;
+      min-width: 115px;
+    }
+
+    /* Subject card */
+    .card {
+      border-radius: 8px;
+      padding: 9px 10px;
+      min-height: 85px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card .teacher {
+      font-size: 10px;
+      font-weight: bold;
+      opacity: 0.7;
+      margin-bottom: 3px;
+    }
+
+    .card .subject {
+      font-size: 12px;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .card .room {
+      font-size: 10px;
+      background: rgba(0,0,0,0.12);
+      padding: 2px 7px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    /* Colour themes */
+    .blue   { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+    .pink   { background: #fce4ec; color: #c62828; border: 1px solid #f48fb1; }
+    .green  { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .yellow { background: #fff8e1; color: #f57f17; border: 1px solid #ffe082; }
+    .purple { background: #f3e5f5; color: #6a1b9a; border: 1px solid #ce93d8; }
+    .teal   { background: #e0f7fa; color: #00695c; border: 1px solid #80cbc4; }
+    .red    { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }
+
+    .empty { background: #fafafa; }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 11px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>BSCS-IV-C &nbsp;(Shift-I)</h1>
+  <p>Air University, Islamabad &nbsp;·&nbsp; Spring 2025 Weekly Schedule</p>
+</div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#1565c0"></div> Software Engineering</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#c62828"></div> Computer Org &amp; Assembly</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#2e7d32"></div> Computer Networks</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f57f17"></div> Visual Programming</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#6a1b9a"></div> Multivariable Calculus</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#00695c"></div> Civics / HUM</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#b71c1c"></div> Advisory / Lab</div>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>07:45 – 08:25</th>
+      <th>08:25 – 09:05</th>
+      <th>09:05 – 09:45</th>
+      <th>09:45 – 10:25</th>
+      <th>10:25 – 11:05</th>
+      <th>11:05 – 11:45</th>
+      <th>11:45 – 12:25</th>
+      <th>12:25 – 01:05</th>
+      <th>01:05 – 01:45</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- MONDAY -->
+    <tr>
+      <td class="day-cell">Mo</td>
+      <td class="empty"></td>
+      <td>
+        <div class="card teal">
+          <div class="teacher">HUM · Ms Saman Noor · VFM</div>
+          <div class="subject">Civics and Community Engagement</div>
+          <span class="room">C-201 (Shift-I)</span>
+        </div>
+      </td>
+      <td>
+        <div class="card blue">
+          <div class="teacher">CS · Dr Maryum Nisar</div>
+          <div class="subject">Software Engineering</div>
+          <span class="room">C-301 (Shift-I)</span>
+        </div>
+      </td>
+      <td>
+        <div class="card pink">
+          <div class="teacher">CS · Ms Romana Maroof</div>
+          <div class="subject">Computer Organization and Assembly Language</div>
+          <span class="room">C-302 (Shift-I)</span>
+        </div>
+      </td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+    </tr>
+
+    <!-- TUESDAY -->
+    <tr>
+      <td class="day-cell">Tu</td>
+      <td>
+        <div class="card teal">
+          <div class="teacher">HUM · Ms Saman Noor · VFM</div>
+          <div class="subject">Civics and Community Engagement</div>
+          <span class="room">C-303 (Shift-I)</span>
+        </div>
+      </td>
+      <td class="empty"></td>
+      <td>
+        <div class="card green">
+          <div class="teacher">CS · Ms Sara Mishal</div>
+          <div class="subject">Computer Networks</div>
+          <span class="room">C-303 (Shift-I)</span>
+        </div>
+      </td>
+      <td class="empty"></td>
+      <td>
+        <div class="card yellow">
+          <div class="teacher">CS · Mr Hafiz Obiad ullah Khan</div>
+          <div class="subject">Visual Programming</div>
+          <span class="room">C-304 (Shift-I)</span>
+        </div>
+      </td>
+      <td class="empty"></td>
+      <td colspan="3">
+        <div class="card yellow" style="min-height:85px;">
+          <div class="teacher">CS · Mr Hafiz Obiad ullah Khan</div>
+          <div class="subject">Visual Programming Lab</div>
+          <span class="room">Lab 12 · C Block · 2nd Floor (Shift-I)</span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- WEDNESDAY -->
+    <tr>
+      <td class="day-cell">We</td>
+      <td class="empty"></td>
+      <td>
+        <div class="card purple">
+          <div class="teacher">Maths · Ms Sumaira Nadeem · VFM</div>
+          <div class="subject">Multivariable Calculus</div>
+          <span class="room">C-305 (Shift-I)</span>
+        </div>
+      </td>
+      <td>
+        <div class="card blue">
+          <div class="teacher">CS · Dr Maryum Nisar</div>
+          <div class="subject">Software Engineering</div>
+          <span class="room">C-304 (Shift-I)</span>
+        </div>
+      </td>
+      <td>
+        <div class="card yellow">
+          <div class="teacher">CS · Mr Hafiz Obiad ullah Khan</div>
+          <div class="subject">Visual Programming</div>
+          <span class="room">C-206 (Shift-I)</span>
+        </div>
+      </td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td colspan="3">
+        <div class="card green" style="min-height:85px;">
+          <div class="teacher">CS · Mr Muhammad Bilal</div>
+          <div class="subject">Computer Networks Lab</div>
+          <span class="room">Lab 12 · C Block · 2nd Floor (Shift-I)</span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- THURSDAY -->
+    <tr>
+      <td class="day-cell">Th</td>
+      <td class="empty"></td>
+      <td>
+        <div class="card purple">
+          <div class="teacher">Maths · Ms Muhammad Nadeem · VFM</div>
+          <div class="subject">Multivariable Calculus</div>
+          <span class="room">C-301 (Shift-I)</span>
+        </div>
+      </td>
+      <td>
+        <div class="card red">
+          <div class="teacher">CS · Mr Muhammad Bilal</div>
+          <div class="subject">Advisory Class</div>
+          <span class="room">C-301 (Shift-I)</span>
+        </div>
+      </td>
+      <td>
+        <div class="card pink">
+          <div class="teacher">CS · Ms Romana Maroof</div>
+          <div class="subject">Computer Org &amp; Assembly Language</div>
+          <span class="room">C-205 (Shift-I)</span>
+        </div>
+      </td>
+      <td>
+        <div class="card blue">
+          <div class="teacher">CS · Dr Maryum Nisar</div>
+          <div class="subject">Software Engineering</div>
+          <span class="room">C-306 (Shift-I)</span>
+        </div>
+      </td>
+      <td class="empty"></td>
+      <td colspan="3">
+        <div class="card pink" style="min-height:85px;">
+          <div class="teacher">CS · Ms Romana Maroof</div>
+          <div class="subject">Computer Org &amp; Assembly Language Lab</div>
+          <span class="room">Lab 12 · C Block · 2nd Floor (Shift-I)</span>
+        </div>
+      </td>
+    </tr>
+
+    <!-- FRIDAY -->
+    <tr>
+      <td class="day-cell">Fr</td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td>
+        <div class="card purple">
+          <div class="teacher">Maths · Ms Sumaira Nadeem · VFM</div>
+          <div class="subject">Multivariable Calculus</div>
+          <span class="room">C-202 (Shift-I)</span>
+        </div>
+      </td>
+      <td class="empty"></td>
+      <td>
+        <div class="card green">
+          <div class="teacher">CS · Ms Sara Mishal</div>
+          <div class="subject">Computer Networks</div>
+          <span class="room">C-303 (Shift-I)</span>
+        </div>
+      </td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+      <td class="empty"></td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+<div class="footer-note">
+  <span>Generated: 18 Feb 2026</span>
+  <span>aSc Timetables · Air University, Islamabad</span>
+</div>
+
+</body>
+</html>

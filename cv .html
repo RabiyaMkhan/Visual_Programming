@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CV - Rabiya Muhammad Khan</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      padding: 30px 15px;
+    }
+
+    .cv {
+      width: 850px;
+      display: flex;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    /* LEFT SIDEBAR */
+    .left {
+      width: 260px;
+      background: #1a237e;
+      color: white;
+      padding: 30px 20px;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      background: #ffd700;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: bold;
+      color: #1a237e;
+    }
+
+    .left h2 {
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .left .job-title {
+      text-align: center;
+      font-size: 12px;
+      color: #ffd700;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .left h4 {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd700;
+      border-bottom: 1px solid rgba(255,215,0,0.3);
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    .skill-name {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .skill-bar {
+      background: rgba(255,255,255,0.2);
+      height: 4px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: #ffd700;
+      border-radius: 2px;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #ccc;
+      margin-bottom: 8px;
+    }
+
+    .dots { display: flex; gap: 3px; }
+    .dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+    .dot.on { background: #ffd700; }
+
+    /* RIGHT MAIN */
+    .right {
+      flex: 1;
+      padding: 35px 30px;
+    }
+
+    .right h1 {
+      font-size: 34px;
+      color: #1a237e;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .right h1 span { color: #e53935; }
+
+    .about {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+      border-left: 3px solid #ffd700;
+      padding-left: 12px;
+      margin: 12px 0 25px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1a237e;
+      margin-bottom: 15px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #e8eaf6;
+    }
+
+    section { margin-bottom: 25px; }
+
+    /* Education Grid */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .edu-card {
+      border: 1px solid #e0e0e0;
+      padding: 14px;
+      border-radius: 6px;
+      transition: box-shadow 0.2s;
+    }
+
+    .edu-card:hover { box-shadow: 3px 3px 0 #ffd700; }
+
+    .edu-card .degree { font-size: 13px; font-weight: bold; color: #222; }
+    .edu-card .school { font-size: 12px; color: #e53935; margin: 3px 0; }
+    .edu-card .year   { font-size: 11px; color: #888; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 16px; }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 12px;
+    }
+
+    .tl-label {
+      font-size: 11px;
+      color: #e53935;
+      font-weight: bold;
+      text-align: right;
+      padding-right: 12px;
+      border-right: 2px solid #e0e0e0;
+      padding-top: 2px;
+    }
+
+    .tl-body h3  { font-size: 13px; font-weight: bold; color: #222; }
+    .tl-body .org { font-size: 12px; color: #1a237e; margin: 2px 0 5px; }
+    .tl-body p   { font-size: 12px; color: #666; line-height: 1.6; }
+
+    /* Badges */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .badge {
+      padding: 5px 12px;
+      border: 1px solid #e0e0e0;
+      font-size: 12px;
+      color: #555;
+      border-radius: 3px;
+      cursor: default;
+      transition: all 0.2s;
+    }
+    .badge:hover { background: #1a237e; color: white; }
+  </style>
+</head>
+<body>
+<div class="cv">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="left">
+    <div class="avatar">RK</div>
+    <h2>Rabiya<br>Muhammad Khan</h2>
+    <div class="job-title">BSCS Student</div>
+
+    <h4>Contact</h4>
+    <div class="contact-item">✉ rabiya.khan@email.com</div>
+    <div class="contact-item">☎ +92 321 9876543</div>
+    <div class="contact-item">⌂ Islamabad, Pakistan</div>
+    <div class="contact-item">⌘ github.com/rabiyakhan</div>
+
+    <h4>Skills</h4>
+    <div class="skill-name"><span>HTML / CSS</span><span>90%</span></div>
+    <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+
+    <div class="skill-name"><span>Visual Programming</span><span>82%</span></div>
+    <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+
+    <div class="skill-name"><span>Software Engineering</span><span>78%</span></div>
+    <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+
+    <div class="skill-name"><span>Computer Networks</span><span>75%</span></div>
+    <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+
+    <div class="skill-name"><span>Assembly Language</span><span>70%</span></div>
+    <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+
+    <h4>Languages</h4>
+    <div class="lang-row">
+      <span>Urdu</span>
+      <div class="dots">
+        <div class="dot on"></div><div class="dot on"></div>
+        <div class="dot on"></div><div class="dot on"></div><div class="dot on"></div>
+      </div>
+    </div>
+    <div class="lang-row">
+      <span>English</span>
+      <div class="dots">
+        <div class="dot on"></div><div class="dot on"></div>
+        <div class="dot on"></div><div class="dot on"></div><div class="dot"></div>
+      </div>
+    </div>
+    <div class="lang-row">
+      <span>Punjabi</span>
+      <div class="dots">
+        <div class="dot on"></div><div class="dot on"></div>
+        <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT MAIN -->
+  <div class="right">
+
+    <h1>Hi, I'm <span>Rabiya</span><br>Muhammad Khan</h1>
+    <p class="about">
+      BSCS student at Air University, Islamabad. Strong foundation in web development,
+      software engineering, computer networks, and assembly language. Passionate about
+      building clean, efficient software solutions.
+    </p>
+
+    <section>
+      <div class="section-title">Education</div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="degree">BS Computer Science</div>
+          <div class="school">Air University, Islamabad</div>
+          <div class="year">2022 – Present · Semester IV-C</div>
+        </div>
+        <div class="edu-card">
+          <div class="degree">Intermediate (Pre-Engineering)</div>
+          <div class="school">Punjab College, Islamabad</div>
+          <div class="year">2020 – 2022 · 88%</div>
+        </div>
+        <div class="edu-card">
+          <div class="degree">Matriculation (Science)</div>
+          <div class="school">Federal Govt School, Islamabad</div>
+          <div class="year">2018 – 2020 · 91%</div>
+        </div>
+        <div class="edu-card">
+          <div class="degree">Certification</div>
+          <div class="school">Cisco CCNA Intro · freeCodeCamp</div>
+          <div class="year">2024</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Projects</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-label">2024</div>
+          <div class="tl-body">
+            <h3>Network Topology Simulator</h3>
+            <div class="org">Python · Socket Programming</div>
+            <p>Simulated LAN/WAN topologies with packet routing and network flow visualization.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">2024</div>
+          <div class="tl-body">
+            <h3>Student Portal UI</h3>
+            <div class="org">HTML · CSS · JavaScript</div>
+            <p>Responsive university portal with timetable view, GPA calculator and announcements.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-label">2023</div>
+          <div class="tl-body">
+            <h3>Assembly Language Mini-OS</h3>
+            <div class="org">x86 Assembly · NASM</div>
+            <p>Bare-metal bootloader with keyboard interrupt handling and simple shell commands.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">Tools & Technologies</div>
+      <div class="badge-row">
+        <div class="badge">VS Code</div>
+        <div class="badge">Git / GitHub</div>
+        <div class="badge">Figma</div>
+        <div class="badge">Packet Tracer</div>
+        <div class="badge">NASM</div>
+        <div class="badge">Wireshark</div>
+        <div class="badge">Linux</div>
+        <div class="badge">MySQL</div>
+        <div class="badge">Bootstrap</div>
+        <div class="badge">Python</div>
+        <div class="badge">Java</div>
+        <div class="badge">C++</div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>
